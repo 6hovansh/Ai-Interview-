@@ -38,4 +38,8 @@ Frontend/
       auth/             Login, Register, Protected route wrapper
       interview/        Home page (list reports), Interview detail page
     style/              Global and component styles
-How it fits together: User registers/logs in via the auth controller, which issues a JWT token stored in cookies. The frontend's Protected component verifies this token before rendering protected routes. On the home page, users submit a PDF resume, self-description, and job description. The interview controller receives the PDF via Multer, extracts text with pdf-parse, sends it to Google's Gemini AI (ai.service.js), and stores the structured report (technical questions, behavioral questions, skill gaps, prep plan) in MongoDB. Users can then view the report details and download an AI-generated, tailored resume as a PDF.
+How it fits together: User registers/logs in via the auth controller, which issues a JWT token stored in cookies. The frontend's Protected component verifies this token before rendering protected ro0utes. On the home page, users submit a PDF resume, self-description, and job description. The interview controller receives the PDF via Multer, extracts text with pdf-parse, sends it to Google's Gemini AI (ai.service.js), and stores the structured report (technical questions, behavioral questions, skill gaps, prep plan) in MongoDB. Users can then view the report details and download an AI-generated, tailored resume as a PDF.
+
+Voice interview (Vapi)
+
+Users can practice with a voice interviewer built on the Vapi Web SDK. They start a session, talk in a live call, and see captions as the conversation happens. Saving transcripts via webhook and post-interview evaluation are planned but not built yet.
